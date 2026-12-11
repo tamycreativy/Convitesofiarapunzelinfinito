@@ -461,6 +461,9 @@
   @keyframes pop{from{opacity:0; transform:scale(.92)}}
   .rsvp-done .script{font-size:2.9rem; color:var(--gold-light); line-height:1.1}
   .rsvp-done p{font-weight:300; line-height:1.6; color:#ecdefc; margin:12px 0 0}
+  .wa-go{display:block; margin:22px auto 0; width:max-content; max-width:100%; padding:14px 34px; border-radius:999px; text-decoration:none;
+    font-weight:600; letter-spacing:.04em; color:#fff; background:linear-gradient(140deg,#3fcf72,#1faa57); box-shadow:0 10px 24px rgba(31,170,87,.35)}
+  .wa-card .close{margin-top:14px}
   .copy-btn{margin-top:22px; padding:13px 26px; border-radius:999px; border:1px solid var(--gold); background:transparent;
     color:var(--gold-light); letter-spacing:.16em; text-transform:uppercase; font-size:.72rem; font-weight:500}
 
@@ -835,6 +838,17 @@
   </div>
 </div>
 
+<!-- CARD: ENVIAR CONFIRMAÇÃO NO WHATSAPP -->
+<div class="overlay" id="waOverlay" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="sheet wa-card">
+    <div class="grab"></div>
+    <h3 id="waTitle">Quase lá!</h3>
+    <p class="sub" id="waSub">Quer enviar seu nome e acompanhantes pelo WhatsApp?</p>
+    <a class="wa-go" id="waGo" href="#" target="_blank" rel="noopener">Ir para o WhatsApp</a>
+    <button class="close" id="waClose">Fechar</button>
+  </div>
+</div>
+
 <!-- FOTO AMPLIADA -->
 <div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <figure>
@@ -1173,6 +1187,17 @@
     showToast("Arquivo da agenda baixado — é só abrir para salvar a data.");
   });
 
+  /* ---- card do WhatsApp ---- */
+  var WHATSAPP_NUMBER = ""; /* ex.: 5585999999999 — falta o número da família */
+  var waOverlay = document.getElementById("waOverlay");
+  document.getElementById("waClose").addEventListener("click", function(){ closeOverlay(waOverlay); });
+  waOverlay.addEventListener("click", function(e){ if(e.target === waOverlay) closeOverlay(waOverlay); });
+  document.getElementById("waGo").addEventListener("click", function(){ setTimeout(function(){ closeOverlay(waOverlay); }, 300); });
+  function openWa(){
+    document.getElementById("waGo").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lastMessage);
+    waOverlay.classList.add("open");
+  }
+
   /* ---- folhas de informação ---- */
   var star = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>';
   var sheets = {
@@ -1225,7 +1250,7 @@
   });
   lightbox.addEventListener("click", function(){ closeOverlay(lightbox); });
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape"){ closeOverlay(overlay); closeOverlay(lightbox); }
+    if(e.key === "Escape"){ closeOverlay(waOverlay); closeOverlay(overlay); closeOverlay(lightbox); }
   });
 
   /* ---- confirmar presença ---- */
@@ -1263,7 +1288,7 @@
       document.getElementById("doneText").textContent =
         "Sua presença foi registrada" +
         (companions ? " com " + companions + (companions===1 ? " acompanhante" : " acompanhantes") : "") +
-        ". No convite final, essa confirmação chega direto no WhatsApp da família.";
+        ".";
       lastMessage = "Olá! Sou " + name + " e confirmo presença nos 15 anos da Sofia (17/04/2027, às 19h)" +
         (companions ? ", com " + companions + (companions===1 ? " acompanhante" : " acompanhantes") : "") + ". Até lá!";
       burstLanterns();
@@ -1275,6 +1300,7 @@
     }
     document.getElementById("rsvpForm").style.display = "none";
     document.getElementById("rsvpDone").classList.add("show");
+    setTimeout(openWa, 700);
   });
 
   document.getElementById("copyBtn").addEventListener("click", function(){
