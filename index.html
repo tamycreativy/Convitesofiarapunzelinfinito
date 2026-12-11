@@ -127,6 +127,13 @@
   .cover.opening .envelope-center{opacity:0; transform:translateY(-26px) scale(.93)}
   .cover.opening .seal-cue{opacity:0}
   .cover.opening .lantern-halo{opacity:0; transition:opacity .5s ease}
+  /* enquanto a capa está na mão: fundo mais leve (sem filtros animados) */
+  body.cover-locked .lantern,body.cover-locked .lantern.far{filter:none}
+  body.cover-locked .sparkle{box-shadow:none}
+  .cover.awake .lantern-halo,.cover.grabbing .lantern-halo{will-change:transform,opacity}
+  .release-lantern{will-change:transform}
+  .release-lantern img{filter:none}
+  .cover.grabbing .lantern-float{animation:none}
   @media (prefers-reduced-motion: reduce){
     .cover *,.cover *::before,.cover *::after{animation:none !important; transition-delay:0s !important}
   }
@@ -521,7 +528,7 @@
     <div class="flap flap-left" aria-hidden="true"><img src="assets/i02.webp?v=2" alt="" /></div>
     <div class="flap flap-right" aria-hidden="true"><img src="assets/i03.webp?v=2" alt="" /></div>
     <div class="envelope-center" aria-hidden="true">
-      <img class="center-sem" src="assets/i04.webp?v=2" alt="" />
+      <img class="center-sem" src="assets/i04.webp?v=3" alt="" />
       <img class="center-com" src="assets/i05.webp?v=2" alt="" />
     </div>
 
@@ -1469,7 +1476,7 @@
     var flapR = cover.querySelector(".flap-right");
     var drag = null;
     var suppressClickUntil = 0;
-    var awake = false;
+    var awake = false, dragRaf = 0;
     /* o toque acorda a lanterna do selo: a desenhada se dissolve no selo
        vazio enquanto a de verdade nasce por cima, no mesmo lugar e tamanho,
        e passa a flutuar esperando a mão da pessoa */
@@ -1564,8 +1571,9 @@
         /* a lanterna acompanha a mão; para baixo ela resiste, como se quisesse subir */
         var dy = drag.dy > 0 ? drag.dy * 0.32 : drag.dy;
         var rot = clamp(drag.dx * 0.045, -9, 9);
-        lanternBtn.style.transform = "translate(" + (drag.dx * 0.88) + "px, " + dy + "px) rotate(" + rot + "deg)";
-        setCrack(clamp(Math.max(0, -drag.dy) / 240, 0, 1) * 16);
+        var tf = "translate(" + (drag.dx * 0.88) + "px, " + dy + "px) rotate(" + rot + "deg)";
+        var crk = clamp(Math.max(0, -drag.dy) / 240, 0, 1) * 16;
+        if(!dragRaf){ dragRaf = requestAnimationFrame(function(){ dragRaf = 0; if(!coverOpened){ lanternBtn.style.transform = tf; setCrack(crk); } }); }
         /* puxou bem alto: ela escapa da mão e abre o envelope sozinha */
         if(drag.dy < -200){
           var fromX = drag.dx * 0.88;
