@@ -311,7 +311,7 @@
   .player .skin{width:100%; height:auto}
   .player-cover{position:absolute; left:27.46%; top:19.04%; width:46.65%; height:38.19%;
     border-radius:1.8cqw; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(154,116,42,.35)}
-  .player-cover img,.player-cover video{width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block}
+  .player-cover img,.player-cover video{width:100%; height:100%; object-fit:cover; object-position:center 3%; display:block}
   .player.playing .player-cover img{animation:coverZoom 26s ease-in-out infinite alternate}
   @keyframes coverZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
   .player-title{position:absolute; left:30.56%; top:62.73%; width:43.22%; height:6.04%; overflow:hidden;
@@ -625,7 +625,7 @@
     <div class="player reveal" id="player">
       <img class="skin" src="assets/i11.webp" alt="Player de música lilás ornamentado em dourado, com sol de Corona, laço, trança com flores e lanterninha pendurada" loading="lazy" />
       <div class="player-cover">
-        <video id="coverVideo" src="assets/capa-musica1.mp4" poster="assets/capa-musica1.webp" muted loop playsinline webkit-playsinline preload="auto"></video>
+        <video id="coverVideo" src="assets/capa-danca.mp4" poster="assets/capa-danca.webp" muted loop playsinline webkit-playsinline preload="auto"></video>
       </div>
       <div class="player-title" id="playerTitle"><span id="playerTitleText">Justin Bieber - Beauty And a Beat</span></div>
       <button class="trk-btn trk-prev" id="prevBtn" type="button" aria-label="Música anterior"><svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1318,8 +1318,8 @@
   var timeTotal = document.getElementById("timeTotal");
   /* ---- playlist: cada música tem o seu mini vídeo em loop na capa ---- */
   var TRACKS = [
-    {title:"Justin Bieber - Beauty And a Beat", audio:"assets/musica1.mp3", video:"assets/capa-musica1.mp4", poster:"assets/capa-musica1.webp"},
-    {title:"Yellow - Remix", audio:"assets/musica2.mp3", video:"assets/capa-danca.mp4", poster:"assets/capa-danca.webp"},
+    {title:"Justin Bieber - Beauty And a Beat", audio:"assets/musica1.mp3", video:"assets/capa-danca.mp4", poster:"assets/capa-danca.webp"},
+    {title:"Yellow - Remix", audio:"assets/musica2.mp3", video:"assets/capa-sonho.mp4", poster:"assets/capa-sonho.webp"},
     {title:"Salvatore - Lana Del Rey", audio:"assets/musica3.mp3", video:"assets/capa-beijo.mp4", poster:"assets/capa-beijo.webp"},
     {title:"Sina de Ofélia - Luísa Sonza ft Dilsinho", audio:"assets/musica4.mp3", video:"assets/capa-sonho.mp4", poster:"assets/capa-sonho.webp"}
   ];
