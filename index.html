@@ -56,19 +56,18 @@
      na costura do meio para abrir para as laterais; a faixa fica no meio da tela */
   .envelope{position:absolute; left:0; right:0; top:50%; z-index:3; pointer-events:none;
     aspect-ratio:941/1672; transform:translateY(-50%); container-type:inline-size}
-  .flap{position:absolute; top:0; bottom:0; width:calc(50% + 1px);
+  .flap{position:absolute; backface-visibility:hidden; top:0; bottom:0; width:calc(50% + 1px);
     transition:transform 1.15s cubic-bezier(.7,0,.2,1) .12s; will-change:transform}
   .flap-left{left:0}
   .flap-right{right:0}
-  .flap img{width:100%; height:100%; object-fit:fill;
-    filter:drop-shadow(0 20px 30px rgba(16,6,34,.5))}
+  .flap img{width:100%; height:100%; object-fit:fill; display:block}
   /* o laço de cetim e o selo de cera são uma peça só sobre as abas: ao abrir,
      ela se dissolve seguindo a lanterna, sem rasgar no meio. São duas versões
      empilhadas — com a lanterna integrada no selo e com o selo vazio — para a
      lanterna desenhada se transformar na de verdade ao toque */
   .envelope-center{position:absolute; inset:0; z-index:4;
-    transition:opacity .5s ease .08s, transform .85s cubic-bezier(.3,.6,.3,1) .08s, filter .5s ease .08s;
-    will-change:opacity,transform,filter}
+    transition:opacity .5s ease .08s, transform .85s cubic-bezier(.3,.6,.3,1) .08s;
+    will-change:opacity,transform; transform:translateZ(0)}
   .envelope-center img{position:absolute; inset:0; width:100%; height:100%; object-fit:fill;
     transition:opacity .8s ease}
   .envelope-center .center-sem{opacity:0}
@@ -125,7 +124,7 @@
   .cover.opening{pointer-events:none}
   .cover.opening .flap-left{transform:translateX(-104%)}
   .cover.opening .flap-right{transform:translateX(104%)}
-  .cover.opening .envelope-center{opacity:0; transform:translateY(-26px) scale(.93); filter:blur(7px)}
+  .cover.opening .envelope-center{opacity:0; transform:translateY(-26px) scale(.93)}
   .cover.opening .seal-cue{opacity:0}
   .cover.opening .lantern-halo{opacity:0; transition:opacity .5s ease}
   @media (prefers-reduced-motion: reduce){
@@ -519,11 +518,11 @@
        o selo de cera dourado com a lanterna integrada como peça central;
        em cima e embaixo, transparente, para o fundo continuar acontecendo -->
   <div class="envelope">
-    <div class="flap flap-left" aria-hidden="true"><img src="assets/i02.webp" alt="" /></div>
-    <div class="flap flap-right" aria-hidden="true"><img src="assets/i03.webp" alt="" /></div>
+    <div class="flap flap-left" aria-hidden="true"><img src="assets/i02.webp?v=2" alt="" /></div>
+    <div class="flap flap-right" aria-hidden="true"><img src="assets/i03.webp?v=2" alt="" /></div>
     <div class="envelope-center" aria-hidden="true">
-      <img class="center-sem" src="assets/i04.webp" alt="" />
-      <img class="center-com" src="assets/i05.webp" alt="" />
+      <img class="center-sem" src="assets/i04.webp?v=2" alt="" />
+      <img class="center-com" src="assets/i05.webp?v=2" alt="" />
     </div>
 
     <!-- a diquinha curvada ao redor do selo, sem card -->
@@ -1493,9 +1492,9 @@
       coverOpened = true;
       /* o gesto é o que libera o áudio: a música começa e fica em loop de fundo */
       audio.loop = false;
-      primeStoryVideos();
-      startIntro();
       cover.classList.remove("grabbing");
+      setTimeout(startIntro, reduced ? 0 : 350);
+      setTimeout(primeStoryVideos, reduced ? 0 : 2300);
       cover.classList.add("opening");
       if(lanternBtn && document.activeElement === lanternBtn) lanternBtn.blur();
       cover.setAttribute("aria-hidden", "true");
