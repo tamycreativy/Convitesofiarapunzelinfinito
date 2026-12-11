@@ -1500,7 +1500,7 @@
       /* o gesto é o que libera o áudio: a música começa e fica em loop de fundo */
       audio.loop = false;
       cover.classList.remove("grabbing");
-      setTimeout(startIntro, reduced ? 0 : 350);
+      startIntro();
       setTimeout(primeStoryVideos, reduced ? 0 : 2300);
       cover.classList.add("opening");
       if(lanternBtn && document.activeElement === lanternBtn) lanternBtn.blur();
@@ -1545,6 +1545,8 @@
     }
     cover.addEventListener("pointerdown", function(e){
       if(coverOpened || drag) return;
+      /* o toque libera o áudio no celular: a abertura começa muda e sobe o volume ao abrir */
+      if(intro.paused){ intro.volume = 0; var up = intro.play(); if(up && up.catch) up.catch(function(){}); }
       drag = { id:e.pointerId, startX:e.clientX, startY:e.clientY, startT:performance.now(),
                onLantern: !!(e.target.closest && e.target.closest("#lanternBtn")),
                wasAwake: awake,
